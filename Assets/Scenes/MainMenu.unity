@@ -3283,6 +3283,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e90f0558bf3644c28bb815ebad67828d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::JuiceManager
+  effectsEnabled: 1
 --- !u!4 &606465730
 Transform:
   m_ObjectHideFlags: 0
