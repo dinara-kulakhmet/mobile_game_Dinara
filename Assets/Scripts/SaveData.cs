@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 
-// То, что попадает в save.json. JsonUtility не умеет Dictionary, поэтому List.
 [Serializable]
 public class SaveData
 {

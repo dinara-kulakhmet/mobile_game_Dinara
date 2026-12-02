@@ -491,6 +491,8 @@ MonoBehaviour:
   firePoint: {fileID: 0}
   rainWarningPrefab: {fileID: 0}
   winScreen: {fileID: 0}
+  hitVfx: {fileID: 0}
+  deathVfx: {fileID: 0}
 --- !u!1 &8511435354290423767
 GameObject:
   m_ObjectHideFlags: 0
@@ -500,6 +502,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1964685254649301745}
+  - component: {fileID: 8245566026184341761}
   m_Layer: 0
   m_Name: BossFight
   m_TagString: Untagged
@@ -524,6 +527,20 @@ Transform:
   - {fileID: 7224987974180416770}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8245566026184341761
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8511435354290423767}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7bf94fee9e4dc4ea99d436d03178013d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitFlash
+  flashMaterial: {fileID: 2100000, guid: 37c5e16ca0aad48dc91ca93536f0d5ed, type: 2}
+  duration: 0.1
 --- !u!1 &9198438459600225618
 GameObject:
   m_ObjectHideFlags: 0

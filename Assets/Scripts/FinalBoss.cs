@@ -25,6 +25,10 @@ public class FinalBoss : MonoBehaviour
     [Header("When defeated")]
     [SerializeField] private WinScreen winScreen;
 
+    [Header("Juice")]
+    [SerializeField] private ParticleSystem hitVfx;
+    [SerializeField] private ParticleSystem deathVfx;
+
     private int currentHealth;
     private bool isActive;
     private bool isDead;
@@ -34,6 +38,7 @@ public class FinalBoss : MonoBehaviour
     private Color originalColor = Color.white;
     private PlayerController player;
     private Coroutine flashRoutine;
+    private HitFlash hitFlash;
 
     private bool IsPhaseTwo => currentHealth <= stats.maxHealth / 2;
 
@@ -47,6 +52,9 @@ public class FinalBoss : MonoBehaviour
         {
             originalColor = spriteRenderer.color;
         }
+
+        hitFlash = GetComponent<HitFlash>();
+        if (hitFlash == null) hitFlash = GetComponentInChildren<HitFlash>();
 
         if (healthBarRoot != null)
         {
@@ -229,16 +237,40 @@ public class FinalBoss : MonoBehaviour
             SoundManager.Instance.PlayBossHitSound();
         }
 
-        if (flashRoutine != null)
-        {
-            StopCoroutine(flashRoutine);
-        }
-        flashRoutine = StartCoroutine(FlashRoutine());
+        PlayHitFeedback(currentHealth <= 0);
 
         if (currentHealth <= 0)
         {
             Die();
         }
+    }
+
+    private void PlayHitFeedback(bool lethal)
+    {
+        if (hitVfx != null)
+            Instantiate(hitVfx, transform.position, Quaternion.identity);
+
+        if (hitFlash != null)
+        {
+            hitFlash.Flash();   
+        }
+        else
+        {
+            if (flashRoutine != null) StopCoroutine(flashRoutine);
+            flashRoutine = StartCoroutine(FlashRoutine());
+        }
+
+        JuiceManager.Instance.Shake(0.1f, 0.12f);
+        if (!lethal) JuiceManager.Instance.HitStop(0.04f);
+    }
+
+    private void PlayDeathFeedback()
+    {
+        if (deathVfx != null)
+            Instantiate(deathVfx, transform.position, Quaternion.identity);
+
+        JuiceManager.Instance.Shake(0.3f, 0.4f);
+        JuiceManager.Instance.HitStop(0.1f);
     }
 
     private void OnCollisionStay2D(Collision2D collision)
@@ -293,6 +325,7 @@ public class FinalBoss : MonoBehaviour
     private void Die()
     {
         isDead = true;
+        PlayDeathFeedback();
           if (SoundManager.Instance != null)
           SoundManager.Instance.PlayDeathSound();
 

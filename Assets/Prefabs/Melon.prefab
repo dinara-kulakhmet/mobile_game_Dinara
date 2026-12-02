@@ -166,3 +166,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Collectible
   item: {fileID: 11400000, guid: b963e7bf2ab274397b7890f3394abddb, type: 2}
+  pickupVfx: {fileID: 1801264291294093514, guid: dfa4e760f9966433f86af49596087a17, type: 3}

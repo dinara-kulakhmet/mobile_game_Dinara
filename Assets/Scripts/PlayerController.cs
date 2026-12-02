@@ -10,6 +10,10 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private Transform groundCheck;
     [SerializeField] private LayerMask groundLayer;
 
+    [Header("Juice")]
+    [SerializeField] private ParticleSystem dustVfx;
+    [SerializeField] private float minLandingSpeed = 3f;
+
     public PlayerStats Stats => stats;
 
     private int jumpsRemaining;
@@ -18,6 +22,8 @@ public class PlayerController : MonoBehaviour
     private Vector2 movement;
     private Rigidbody2D rigidBody;
     private bool isGrounded;
+    private bool wasGrounded;
+    private float previousVelocityY;
     private Animator playerAnimator;
     private SpriteRenderer spriteRenderer;
 
@@ -55,6 +61,7 @@ public class PlayerController : MonoBehaviour
     {
         PlayerInput();
         CheckIsGrounded();
+        HandleLandingDust();
         UpdateAnimations();
         FlipSprite();
         ResetJumps();
@@ -81,6 +88,18 @@ public class PlayerController : MonoBehaviour
         }
 
         isGrounded = Physics2D.OverlapCircle(groundCheck.position, stats.groundCheckRadius, groundLayer);
+    }
+
+    private void HandleLandingDust()
+    {
+        if (isGrounded && !wasGrounded && previousVelocityY < -minLandingSpeed && dustVfx != null)
+        {
+            Vector3 pos = groundCheck != null ? groundCheck.position : transform.position;
+            Instantiate(dustVfx, pos, Quaternion.identity);
+        }
+
+        wasGrounded = isGrounded;
+        previousVelocityY = rigidBody.linearVelocity.y;
     }
 
     private void Move()

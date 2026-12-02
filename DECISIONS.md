@@ -48,3 +48,19 @@ The same thing happened with the enemies. They did not make a sound when the pla
 After that, I added **UI Settings** and a **SettingsPanel**, where I can change the volume of the music and SFX.
 
 I checked everything to make sure all the sounds worked well and could be heard clearly. Then I saved the project and uploaded it to my phone. I have an iPhone, so I did this using Xcode. Finally, I made a commit and created a new branch called Assignment 12. I also asked AI how to make the SettingsPanel, but at first it gave me the wrong solution because it did not know my project well enough. Because of this, there were many confusing and unnecessary settings. So I simplified the SettingsPanel myself, so everything is easy to understand and the user can immediately see what to do. I also made it match the style of my game, so it fits Juicy Journey.
+
+## Week 14
+
+**2026-12-02**  Попросила агента объяснить задание и пошагово рассказать, что нужно сделать.
+
+**2026-12-02 ** Агент объяснил основные этапы выполнения задания и помог понять, в каком порядке нужно добавлять необходимые эффекты.
+
+**2026-12-02 ** Added 5 VFX effects. AI helped me choose and set the values, but most of the values were too small and the effects were difficult to see, so I increased their size to make them more visible.
+
+**2026-12-02**  The confetti was invisible on the win screen: because timeScale = 0, I needed to enable Use Unscaled Time, and the Canvas in Overlay mode was covering the particles.
+
+**2026-12-02 ** The agent assumed that regular enemies had health. They actually do not, so I used the boss for the death event.
+
+**2026-12-02**  The FPS counter was switching between red and green at 30 FPS. I fixed the rounding and VSync.
+
+**2026-12-02 ** In short, AI helped me understand the assignment better and fix my mistakes while working.

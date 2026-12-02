@@ -1,10 +1,5 @@
 using UnityEngine;
 
-/// <summary>
-/// Враг 2: Shooter. Стоит на месте, видит игрока через Raycast, прицеливается
-/// (wind-up с телеграфом), стреляет, ждёт cooldown.
-/// States: Idle -> Aim -> Fire -> Cooldown -> Idle
-/// </summary>
 public class ShooterEnemy : EnemyBase
 {
     private enum State { Idle, Aim, Fire, Cooldown }

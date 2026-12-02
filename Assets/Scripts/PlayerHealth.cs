@@ -3,8 +3,15 @@ using UnityEngine;
 
 public class PlayerHealth : MonoBehaviour
 {
+    [Header("Juice")]
+    [SerializeField] private ParticleSystem hitVfx;
+    [SerializeField] private float shakePower = 0.2f;
+    [SerializeField] private float shakeDuration = 0.2f;
+    [SerializeField] private float hitStopDuration = 0.06f;
+
     private PlayerStats stats;
     private SpriteRenderer spriteRenderer;
+    private HitFlash hitFlash;
     private bool isInvincible;
 
     public bool IsInvincible => isInvincible;
@@ -12,6 +19,7 @@ public class PlayerHealth : MonoBehaviour
     private void Awake()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
+        hitFlash = GetComponent<HitFlash>();
 
         PlayerController controller = GetComponent<PlayerController>();
         if (controller != null) stats = controller.Stats;
@@ -43,7 +51,20 @@ public class PlayerHealth : MonoBehaviour
             StartCoroutine(InvincibilityRoutine());
         }
 
+        PlayHitFeedback();
+
         return true;
+    }
+
+    private void PlayHitFeedback()
+    {
+        if (hitVfx != null)
+            Instantiate(hitVfx, transform.position, Quaternion.identity);
+
+        if (hitFlash != null) hitFlash.Flash();
+
+        JuiceManager.Instance.Shake(shakePower, shakeDuration);
+        JuiceManager.Instance.HitStop(hitStopDuration);
     }
 
     private IEnumerator InvincibilityRoutine()

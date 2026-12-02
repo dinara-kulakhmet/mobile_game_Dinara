@@ -130,6 +130,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Collectible
   item: {fileID: 11400000, guid: 4b0821c67323a4fc7ba8c3d0960eeec8, type: 2}
+  pickupVfx: {fileID: 1801264291294093514, guid: dfa4e760f9966433f86af49596087a17, type: 3}
 --- !u!58 &6512403434140263854
 CircleCollider2D:
   m_ObjectHideFlags: 0
