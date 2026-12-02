@@ -6,10 +6,8 @@ public class WinScreen : MonoBehaviour
     [SerializeField] private GameObject winPanel;
 
     [Header("Juice")]
-    [Tooltip("Префаб VFX_Win (конфетти).")]
     [SerializeField] private ParticleSystem winVfx;
 
-    [Tooltip("Если Canvas панели победы в режиме Screen Space - Overlay, переключить его на Screen Space - Camera, чтобы конфетти было видно поверх UI.")]
     [SerializeField] private bool fixOverlayCanvas = true;
 
     private ParticleSystem spawnedVfx;

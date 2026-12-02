@@ -18,6 +18,7 @@ public class JuiceManager : MonoBehaviour
             return instance;
         }
     }
+    public bool effectsEnabled = true; 
 
     private Transform cam;
     private Vector3 appliedOffset;
@@ -36,6 +37,7 @@ public class JuiceManager : MonoBehaviour
 
     public void HitStop(float duration = 0.05f)
     {
+        if (!effectsEnabled) return; 
         if (Time.timeScale == 0f && !isHitStopping) return;
 
         if (hitStopRoutine != null) StopCoroutine(hitStopRoutine);
@@ -63,6 +65,7 @@ public class JuiceManager : MonoBehaviour
 
     public void Shake(float power = 0.15f, float duration = 0.15f)
     {
+        if (!effectsEnabled) return; 
         if (Camera.main == null) return;
         cam = Camera.main.transform;
         shakePower = Mathf.Max(shakePower, power);  
