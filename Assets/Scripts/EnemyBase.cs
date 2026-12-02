@@ -12,10 +12,15 @@ public abstract class EnemyBase : MonoBehaviour
     [Header("Fairness")]
     [SerializeField] protected bool attackOnlyOnScreen = true;
 
+    [Header("Juice")]
+    [SerializeField] protected ParticleSystem hitVfx;
+    [SerializeField] protected ParticleSystem deathVfx;
+
     protected abstract EnemyStats BaseStats { get; }
 
     protected Transform player;
     protected SpriteRenderer sprite;
+    protected HitFlash hitFlash;
     protected Color baseColor = Color.white;
     protected int facing = 1;
 
@@ -23,12 +28,34 @@ public abstract class EnemyBase : MonoBehaviour
     {
         sprite = GetComponentInChildren<SpriteRenderer>();
         if (sprite != null) baseColor = sprite.color;
+
+        hitFlash = GetComponent<HitFlash>();
+        if (hitFlash == null) hitFlash = GetComponentInChildren<HitFlash>();
     }
 
     protected virtual void Start()
     {
         GameObject p = GameObject.FindGameObjectWithTag("Player");
         if (p != null) player = p.transform;
+    }
+
+    public void PlayHitFeedback()
+    {
+        if (hitVfx != null)
+            Instantiate(hitVfx, transform.position, Quaternion.identity);
+
+        if (hitFlash != null) hitFlash.Flash();
+
+        JuiceManager.Instance.Shake(0.08f, 0.1f);
+    }
+
+    public void PlayDeathFeedback()
+    {
+        if (deathVfx != null)
+            Instantiate(deathVfx, transform.position, Quaternion.identity);
+
+        JuiceManager.Instance.Shake(0.15f, 0.15f);
+        JuiceManager.Instance.HitStop(0.05f);
     }
 
     protected float DistanceToPlayer()

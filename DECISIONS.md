@@ -54,3 +54,13 @@ I checked everything to make sure all the sounds worked well and could be heard 
 **2026-12-02**  Попросила агента объяснить задание и пошагово рассказать, что нужно сделать.
 
 **2026-12-02 ** Агент объяснил основные этапы выполнения задания и помог понять, в каком порядке нужно добавлять необходимые эффекты.
+
+**2026-12-02 ** Added 5 VFX effects. AI helped me choose and set the values, but most of the values were too small and the effects were difficult to see, so I increased their size to make them more visible.
+
+**2026-12-02**  The confetti was invisible on the win screen: because timeScale = 0, I needed to enable Use Unscaled Time, and the Canvas in Overlay mode was covering the particles.
+
+**2026-12-02 ** The agent assumed that regular enemies had health. They actually do not, so I used the boss for the death event.
+
+**2026-12-02**  The FPS counter was switching between red and green at 30 FPS. I fixed the rounding and VSync.
+
+**2026-12-02 ** In short, AI helped me understand the assignment better and fix my mistakes while working.

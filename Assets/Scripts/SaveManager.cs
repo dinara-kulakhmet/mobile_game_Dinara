@@ -2,7 +2,6 @@ using System;
 using System.IO;
 using UnityEngine;
 
-// Загрузка и сохранение прогресса в JSON. Сломанный или пропавший файл -> значения по умолчанию.
 public static class SaveManager
 {
     static SaveData _data;

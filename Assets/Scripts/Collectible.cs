@@ -4,6 +4,9 @@ public class Collectible : MonoBehaviour
 {
     [SerializeField] private ItemData item;
 
+    [Header("Juice")]
+    [SerializeField] private ParticleSystem pickupVfx;
+
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.GetComponent<PlayerController>() == null) return;
@@ -23,6 +26,11 @@ public class Collectible : MonoBehaviour
         if (SoundManager.Instance != null)
         {
             SoundManager.Instance.PlayCollectibleSound();
+        }
+
+        if (pickupVfx != null)
+        {
+            Instantiate(pickupVfx, transform.position, Quaternion.identity);
         }
 
         Destroy(gameObject);
