@@ -68,3 +68,10 @@ I checked everything to make sure all the sounds worked well and could be heard 
 ## Week 15
 
 **2026-12-09** Asked the agent to explain the assignment.
+**2026-12-09**  Added Google Mobile Ads plugin and AdsManager. Used only Google's test IDs (app ID, banner, interstitial, rewarded). Checked every ID by hand before building.
+**2026-12-09**  Interstitial is shown in LevelController.Win(), because winning a level returns to the menu, so this is the only place between levels. 180 s cooldown with Time.realtimeSinceStartup.
+**2026-12-09 ** Banner is shown only in MainMenu and hidden in StartLevel(). The agent's example showed it in every scene, I limited it to the menu.
+**2026-12-09 ** Rewarded ad: "Watch ad" button on the Game Over screen gives +1 life. The bonus is given in the reward callback only, so closing the ad early gives nothing.
+**2026-12-10**  Profiler check of the projectile pool (usePooling switch in PlayerAttack). Without pool, one shot frame: Instantiate 1 call, 120 B GC Alloc. With pool: no Instantiate in the same kind of frame, 0 B.
+**2026-12-10 ** Pool is prewarmed in Start() (20 bullets), bullets are released on hit and after projectileLifetime (3 s). Release has a "released" flag to avoid a double release.
+**2026-12-10 ** Keystore is stored outside the repository and Builds/ is in .gitignore.

@@ -347,7 +347,7 @@ MonoBehaviour:
   projectilePrefab: {fileID: 2625331076532349246, guid: 75633145742704a37b0f49efd3395966, type: 3}
   poolDefaultCapacity: 10
   poolMaxSize: 30
-  usePooling: 0
+  usePooling: 1
   prewarmCount: 20
 --- !u!114 &11411252
 MonoBehaviour:
