@@ -109,3 +109,10 @@ InitTestScene*.unity*
 /[Aa]ssets/[Ss]ceneDependencyCache*
 .DS_Store
 .vscode/extensions.json
+
+# Builds and signing keys
+Builds/
+*.apk
+*.aab
+*.keystore
+*.jks
