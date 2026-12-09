@@ -13,6 +13,13 @@ public class GameOverManager : MonoBehaviour
 
     private int currentLives;
     private bool isGameOver;
+    private LocalizedNumberText livesLocalized;
+
+    private void Awake()
+    {
+        if (livesText != null)
+            livesLocalized = livesText.GetComponent<LocalizedNumberText>();
+    }
 
     private void Start()
     {
@@ -51,10 +58,12 @@ public class GameOverManager : MonoBehaviour
 
     private void UpdateLivesUI()
     {
-        if (livesText != null)
-        {
-            livesText.text = "Lives: " + currentLives;
-        }
+        if (livesText == null) return;
+
+        if (livesLocalized != null)
+            livesLocalized.SetValue(currentLives);      
+        else
+            livesText.text = "Lives: " + currentLives;  
     }
 
     private void GameOver()

@@ -8,6 +8,7 @@ public class PointsManager : MonoBehaviour
     public static PointsManager Instance;
 
     private int points = 0;
+    private LocalizedNumberText pointsLocalized;
 
     private void Awake()
     {
@@ -18,7 +19,11 @@ public class PointsManager : MonoBehaviour
         else
         {
             Destroy(gameObject);
+            return;
         }
+
+        if (pointsText != null)
+            pointsLocalized = pointsText.GetComponent<LocalizedNumberText>();
     }
 
     private void Start()
@@ -40,9 +45,11 @@ public class PointsManager : MonoBehaviour
 
     private void UpdatePointsText()
     {
-        if (pointsText != null)
-        {
-            pointsText.text = "Points: " + points;
-        }
+        if (pointsText == null) return;
+
+        if (pointsLocalized != null)
+            pointsLocalized.SetValue(points);      
+        else
+            pointsText.text = "Points: " + points; 
     }
 }
