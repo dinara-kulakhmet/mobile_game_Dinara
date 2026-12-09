@@ -133,7 +133,8 @@ public class WinScreen : MonoBehaviour
         {
             PersistentUI.Instance.gameObject.SetActive(false);
         }
-
+        
+        if (AdsManager.Instance != null) AdsManager.Instance.TryShowInterstitialBetweenLevels();
         SceneManager.LoadScene(0);
     }
 }

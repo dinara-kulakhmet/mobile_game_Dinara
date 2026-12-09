@@ -11,6 +11,14 @@ public class LevelSelectUI : MonoBehaviour
     [SerializeField] GameObject confirmPanel;
     [SerializeField] MainMenu mainMenu;
 
+    LocalizedNumberText bestScoreLocalized;
+
+    void Awake()
+    {
+        if (bestScoreText != null)
+            bestScoreLocalized = bestScoreText.GetComponent<LocalizedNumberText>();
+    }
+
     void OnEnable()
     {
         if (confirmPanel != null) confirmPanel.SetActive(false);
@@ -33,7 +41,12 @@ public class LevelSelectUI : MonoBehaviour
         }
 
         if (bestScoreText != null)
-            bestScoreText.text = "Best score: " + SaveManager.Data.bestScore;
+        {
+            if (bestScoreLocalized != null)
+                bestScoreLocalized.SetValue(SaveManager.Data.bestScore);
+            else
+                bestScoreText.text = "Best score: " + SaveManager.Data.bestScore;
+        }
     }
 
     public void OnResetPressed() { if (confirmPanel != null) confirmPanel.SetActive(true); }

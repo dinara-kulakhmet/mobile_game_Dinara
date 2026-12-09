@@ -1,6 +1,7 @@
 using UnityEngine;
 using TMPro;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class GameOverManager : MonoBehaviour
 {
@@ -11,8 +12,19 @@ public class GameOverManager : MonoBehaviour
     [SerializeField] private TMP_Text livesText;
     [SerializeField] private GameObject gameOverScreen;
 
+    [Header("Rewarded ad")]
+    [SerializeField] private Button watchAdButton;
+    [SerializeField] private int bonusLives = 1;
+
     private int currentLives;
     private bool isGameOver;
+    private LocalizedNumberText livesLocalized;
+
+    private void Awake()
+    {
+        if (livesText != null)
+            livesLocalized = livesText.GetComponent<LocalizedNumberText>();
+    }
 
     private void Start()
     {
@@ -51,15 +63,20 @@ public class GameOverManager : MonoBehaviour
 
     private void UpdateLivesUI()
     {
-        if (livesText != null)
-        {
-            livesText.text = "Lives: " + currentLives;
-        }
+        if (livesText == null) return;
+
+        if (livesLocalized != null)
+            livesLocalized.SetValue(currentLives);      
+        else
+            livesText.text = "Lives: " + currentLives;  
     }
 
     private void GameOver()
     {
         isGameOver = true;
+
+        if (watchAdButton != null)
+        watchAdButton.gameObject.SetActive(AdsManager.Instance != null && AdsManager.Instance.IsRewardedReady);
 
         if (SoundManager.Instance != null)
             SoundManager.Instance.PlayLoseSound();
@@ -94,6 +111,23 @@ public class GameOverManager : MonoBehaviour
             SoundManager.Instance.SetPaused(false); 
 
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+    public void WatchAdToContinue()
+    {
+    if (AdsManager.Instance == null || !AdsManager.Instance.IsRewardedReady) return;
+
+    AdsManager.Instance.ShowRewarded(() =>
+     {
+        currentLives = bonusLives;
+        isGameOver = false;
+        UpdateLivesUI();
+
+        if (gameOverScreen != null) gameOverScreen.SetActive(false);
+
+        Time.timeScale = 1f;
+        if (SoundManager.Instance != null) SoundManager.Instance.SetPaused(false);
+      });
     }
 
     public void ResetLives()

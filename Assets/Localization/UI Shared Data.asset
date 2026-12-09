@@ -1,0 +1,120 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: UI Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: UI
+  m_TableCollectionNameGuidString: 0f1a5bede414c4db39a4c79fa56164d5
+  m_Entries:
+  - m_Id: 934699589632
+    m_Key: play
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1081705750528
+    m_Key: levels
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1250031558656
+    m_Key: quit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1415081615360
+    m_Key: settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1607738580992
+    m_Key: pause
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1767537369088
+    m_Key: resume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1918184185856
+    m_Key: restart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2053169471488
+    m_Key: menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2185919193088
+    m_Key: fire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2341947301888
+    m_Key: jump
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2437439021056
+    m_Key: back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2548869095424
+    m_Key: reset_progress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2725935833088
+    m_Key: reset_confirm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2884832845824
+    m_Key: yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2989614948352
+    m_Key: no
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3089863008256
+    m_Key: music
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3262034993152
+    m_Key: sfx
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3817146933248
+    m_Key: points
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3983589498880
+    m_Key: lives
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4184010121216
+    m_Key: level
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7748073807872
+    m_Key: game_over
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11535974916096
+    m_Key: you_win
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63097111830528
+    m_Key: watch_add
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 5142830613032075490
+  references:
+    version: 2
+    RefIds:
+    - rid: 5142830613032075490
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1796814706502
