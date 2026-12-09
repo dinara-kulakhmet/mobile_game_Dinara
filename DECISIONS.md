@@ -64,3 +64,7 @@ I checked everything to make sure all the sounds worked well and could be heard 
 **2026-12-02**  The FPS counter was switching between red and green at 30 FPS. I fixed the rounding and VSync.
 
 **2026-12-02 ** In short, AI helped me understand the assignment better and fix my mistakes while working.
+
+## Week 15
+
+**2026-12-09** Asked the agent to explain the assignment.
