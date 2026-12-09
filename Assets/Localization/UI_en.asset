@@ -110,6 +110,10 @@ MonoBehaviour:
     m_Localized: You WIn
     m_Metadata:
       m_Items: []
+  - m_Id: 63097111830528
+    m_Localized: 'Watch ad: +1 life'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

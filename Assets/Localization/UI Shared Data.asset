@@ -103,6 +103,10 @@ MonoBehaviour:
     m_Key: you_win
     m_Metadata:
       m_Items: []
+  - m_Id: 63097111830528
+    m_Key: watch_add
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

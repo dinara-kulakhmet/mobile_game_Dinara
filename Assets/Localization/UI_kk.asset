@@ -103,11 +103,15 @@ MonoBehaviour:
       m_Items:
       - rid: 5142830613032075498
   - m_Id: 7748073807872
-    m_Localized: "\u041E\u0439\u044B\u043D \u0410\u044F\u049B\u0442\u0430\u043B\u0434\u044B"
+    m_Localized: "\u041E\u0439\u044B\u043D \u0430\u044F\u049B\u0442\u0430\u043B\u0434\u044B"
     m_Metadata:
       m_Items: []
   - m_Id: 11535974916096
     m_Localized: "\u0416\u0435\u04A3\u0456\u0441"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63097111830528
+    m_Localized: "\u0416\u0430\u0440\u043D\u0430\u043C\u0430\u043D\u044B \u043A\u04E9\u0440\u0443: +1 \u04E9\u043C\u0456\u0440"
     m_Metadata:
       m_Items: []
   references:
