@@ -1,6 +1,7 @@
 using UnityEngine;
 using TMPro;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class GameOverManager : MonoBehaviour
 {
@@ -10,6 +11,10 @@ public class GameOverManager : MonoBehaviour
     [Header("UI")]
     [SerializeField] private TMP_Text livesText;
     [SerializeField] private GameObject gameOverScreen;
+
+    [Header("Rewarded ad")]
+    [SerializeField] private Button watchAdButton;
+    [SerializeField] private int bonusLives = 1;
 
     private int currentLives;
     private bool isGameOver;
@@ -70,6 +75,9 @@ public class GameOverManager : MonoBehaviour
     {
         isGameOver = true;
 
+        if (watchAdButton != null)
+        watchAdButton.gameObject.SetActive(AdsManager.Instance != null && AdsManager.Instance.IsRewardedReady);
+
         if (SoundManager.Instance != null)
             SoundManager.Instance.PlayLoseSound();
 
@@ -103,6 +111,23 @@ public class GameOverManager : MonoBehaviour
             SoundManager.Instance.SetPaused(false); 
 
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+    public void WatchAdToContinue()
+    {
+    if (AdsManager.Instance == null || !AdsManager.Instance.IsRewardedReady) return;
+
+    AdsManager.Instance.ShowRewarded(() =>
+     {
+        currentLives = bonusLives;
+        isGameOver = false;
+        UpdateLivesUI();
+
+        if (gameOverScreen != null) gameOverScreen.SetActive(false);
+
+        Time.timeScale = 1f;
+        if (SoundManager.Instance != null) SoundManager.Instance.SetPaused(false);
+      });
     }
 
     public void ResetLives()

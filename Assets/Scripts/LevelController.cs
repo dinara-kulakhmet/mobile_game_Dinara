@@ -63,6 +63,7 @@ public class LevelController : MonoBehaviour
     public void Win()
     {
         CompleteLevel();
+        if (AdsManager.Instance != null) AdsManager.Instance.TryShowInterstitialBetweenLevels(); 
         ExitToMenu();
     }
 
